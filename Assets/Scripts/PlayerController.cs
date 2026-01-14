@@ -7,7 +7,10 @@ using UnityEngine.Audio;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.XR;
+using UnityEngine.SceneManagement;
 
+//A lot of the game functions under PlayerContoller, including the UI
+//This approach should not be implemented in future projects
 
 public class PlayerController : MonoBehaviour
 {
@@ -35,6 +38,8 @@ public class PlayerController : MonoBehaviour
     public TextMeshProUGUI gameOverText;
     private Vector3 front;
 
+    public GameObject resetButton;
+
     //Attack Prefab
     public GameObject attackPrefab;
     public GameObject collectPrefab;
@@ -46,7 +51,12 @@ public class PlayerController : MonoBehaviour
     private GameObject cameraFocus;
 
     private SpawnManager spawnManager;
+    private GameManager instance;
 
+    private void Awake()
+    {
+        resetButton.SetActive(false);
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -181,5 +191,16 @@ public class PlayerController : MonoBehaviour
     {
         gameOver = true;
         spawnManager.spawning = false;
+        resetButton.SetActive(true);
+    }
+
+    public void ResetGame()
+    {
+        instance.StartGame();
+    }
+
+    public void StartGame()
+    {
+        SceneManager.LoadScene(1);
     }
 }

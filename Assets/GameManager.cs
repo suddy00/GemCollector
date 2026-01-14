@@ -1,16 +1,39 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
+[DefaultExecutionOrder(1000)]
 public class GameManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static GameManager Instance;
+
+    private string playerName;
+    public TMP_InputField nameInput;
+
+    public void Awake()
     {
-        
+        // start of new code
+        if (Instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        // end of new code
+
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void StartGame()
     {
-        
+        SceneManager.LoadScene(1);
     }
+
+    public void saveName(TMP_InputField name)
+    {
+        playerName = name.text;
+        StartGame();
+    }
+
 }
