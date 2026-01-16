@@ -37,7 +37,7 @@ public class Attack : MonoBehaviour
         Destroy(other.gameObject);
     }
 
-    void SpawnRandomItem()
+    protected void SpawnRandomItem()
     {
             if (Random.Range(1, 1000) % 2 == 0)
             {
@@ -47,7 +47,7 @@ public class Attack : MonoBehaviour
                 Instantiate(spawnPrefab[spawnItem], transform.position, spawnPrefab[spawnItem].transform.rotation);
             }
     }
-    void Explosion()
+    protected void Explosion()
     {
         Instantiate(particlePrefab, transform.position, particlePrefab.transform.rotation);
     }

@@ -25,10 +25,21 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+<<<<<<< Updated upstream
     public void StartGame()
     {
         SceneManager.LoadScene(1);
     }
+=======
+    public void PlayerName(string player)
+    {
+        GameManager.Instance.playerName = player;
+    }
+    public void StartGame()
+    {
+        SceneManager.LoadScene(1);
+    }
+>>>>>>> Stashed changes
 
     public void saveName(TMP_InputField name)
     {

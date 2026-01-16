@@ -14,6 +14,7 @@ using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
+    // ENCAPSULATION
     private const float gravity = 9.8f;
     private float speed = 5.0f;
     private float attackHeight = 1.0f;
@@ -199,6 +200,10 @@ public class PlayerController : MonoBehaviour
         instance.StartGame();
     }
 
+<<<<<<< Updated upstream
+=======
+    // ABSTRACTION
+>>>>>>> Stashed changes
     public void StartGame()
     {
         SceneManager.LoadScene(1);
